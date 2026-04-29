@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💜</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+}
+
+.app {
+  width: 90%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.1);
+  text-align: center;
+  animation: fade 0.5s ease;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+h1 { margin-bottom: 10px; }
+p { margin-bottom: 20px; font-size: 0.95rem; }
+
+.btn {
+  padding: 12px 20px;
+  margin: 5px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.primary { background: white; color: #764ba2; }
+.secondary { background: transparent; border: 1px solid white; color: white; }
+
+.btn:hover { transform: scale(1.05); }
+
+</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+  <h1>Hey 💜</h1>
+  <p>I made something for you...</p>
+  <button class="btn primary" onclick="step1()">Open</button>
+</div>
+
+<script>
+
+function step1() {
+  app.innerHTML = `
+    <h1>Okay so...</h1>
+    <p>
+      I didn’t want to just randomly say this.<br>
+      You actually mean a lot to me.
+    </p>
+    <button class="btn primary" onclick="step2()">Continue</button>
+  `;
+}
+
+function step2() {
+  app.innerHTML = `
+    <h1>Here it is 💭</h1>
+    <p>
+      I really like you.<br><br>
+      Would you like to go out with me?
+    </p>
+
+    <button class="btn primary" onclick="yes()">Yes 💜</button>
+    <button class="btn secondary" onclick="maybe()">Not sure</button>
+    <button class="btn secondary" onclick="no()">No</button>
+  `;
+}
+
+/* YES PAGE */
+function yes() {
+  app.innerHTML = `
+    <h1>Wait... really? 😭💜</h1>
+    <p>
+      Okay now I’m actually smiling like crazy.<br>
+      I promise I’ll make it worth it.
+    </p>
+  `;
+}
+
+/* MAYBE PAGE */
+function maybe() {
+  app.innerHTML = `
+    <h1>That’s okay 💭</h1>
+    <p>
+      You don’t have to decide right now.<br>
+      Take your time, no pressure at all.<br><br>
+      I’ll still be here 🙂
+    </p>
+    <button class="btn primary" onclick="step2()">Go back</button>
+  `;
+}
+
+/* NO PAGE */
+function no() {
+  app.innerHTML = `
+    <h1>I understand 💜</h1>
+    <p>
+      Thanks for being honest, seriously.<br>
+      I still respect you a lot and I’m glad I told you.<br><br>
+      No weirdness, no pressure.
+    </p>
+  `;
+}
+
+</script>
+
+</body>
+</html>
